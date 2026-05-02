@@ -1,0 +1,61 @@
+logging:
+  level:
+    root: WARN
+    com.xzzixtt.zwmusic: INFO
+    org.springframework.web: WARN
+    org.springframework.boot: WARN
+    org.apache.ibatis: WARN
+    com.baomidou.mybatisplus: WARN
+    org.springframework.ws: WARN
+
+spring:
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password:
+      database: 0
+      connect-timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 2
+          max-wait: 3000ms
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/zwmusic?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&rewriteBatchedStatements=true&allowPublicKeyRetrieval=true
+    username: root
+    password: zxz20041107
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  graphql:
+    cors:
+      allow-credentials: true
+      allowed-headers: "*"
+      allowed-methods: "*"
+      allowed-origins: "*"
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 开启驼峰转下划线（默认开启，可显式指定）
+    # log-impl: org.apache.ibatis.logging.stdout.StdOutImpl # 生产环境关闭SQL日志
+  global-config:
+    db-config:
+      id-type: auto # 全局主键策略：数据库自增（所有实体类主键默认使用AUTO，可在实体类中单独覆盖）
+      logic-delete-field: isDelete # 全局逻辑删除字段名：实体类中的逻辑删除字段（如isDelete）
+      logic-delete-value: 1 # 逻辑删除值：数据库中标记为「已删除」的值（如1表示删除）
+      logic-not-delete-value: 0 # 逻辑未删除值：数据库中标记为「未删除」的值（如0表示未删除）
+  mapper-locations: classpath:mapper/*.xml
+  type-aliases-package: com.xzzixtt.zwmusic.entity.dao
+my-redis:
+  default-expire: 86400s
+spring.task:
+  scheduling:
+    enable: true  # 开启定时任务（必须）
+    pool:
+      size: 5      # 定时任务线程池大小（默认1，改为5避免任务阻塞）
+    thread-name-prefix: sync-task-  # 定时任务线程名前缀（方便日志排查）
+# JWT 配置
+jwt:
+  secret: ZWMusic2026@JavaJwtSecretKey123456 # 签名密钥：建议至少32位，随机生成更安全
+  expire: 86400000 # 令牌过期时间：单位毫秒，86400000=24小时
+  header: Authorization # 请求头中存储JWT的键名：前端请求时携带在Header中
